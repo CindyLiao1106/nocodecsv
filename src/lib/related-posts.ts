@@ -106,6 +106,8 @@ export const POST_CLUSTERS: Record<string, Cluster> = {
   'open-csv-file-in-linux': 'basics',
   'open-csv-file-in-javascript': 'basics',
   'open-csv-file-in-r': 'basics',
+  'ai-csv-editor': 'ai',
+  'csv-vs-json': 'convert',
 };
 
 /** 文章标题(slug → 显示标题),用于内链锚文本 */
@@ -185,6 +187,8 @@ export const POST_TITLES: Record<string, string> = {
   'open-csv-file-in-linux': 'How to Open a CSV in Linux',
   'open-csv-file-in-javascript': 'How to Read a CSV in JavaScript',
   'open-csv-file-in-r': 'How to Open a CSV in R',
+  'ai-csv-editor': 'AI CSV Editor: Edit a CSV with Plain English',
+  'csv-vs-json': 'CSV vs JSON',
   'csv-scientific-notation': 'CSV Scientific Notation in Excel',
   'quotes-in-csv-files': 'Quotes in CSV Files',
   'why-is-my-csv-larger-than-xlsx': 'Why a CSV Can Be Bigger Than XLSX',
@@ -272,6 +276,8 @@ export const POST_SUMMARIES: Record<string, string> = {
   'open-csv-file-in-linux': 'Open a CSV on Linux from the terminal (less, head, column, csvkit, python) or LibreOffice, and why awk -F, misreads a quoted comma we tested.',
   'open-csv-file-in-javascript': 'Read a CSV in the browser with File.text() or FileReader, and in Node with fs, csv-parse or Papa Parse, plus why split(",") misreads a quoted comma.',
   'open-csv-file-in-r': 'Open a CSV in R with read.csv, readr::read_csv or data.table::fread: separator, encoding and leading-zero fixes, and chunked reads for large files.',
+  'ai-csv-editor': 'Edit a CSV from a plain-English instruction instead of a formula: what an AI editor changes well, where it quietly goes wrong on money and IDs, and a five-step check before you trust the result.',
+  'csv-vs-json': 'CSV is a flat table of text; JSON is nested data with real types. The comparison table, where each one breaks (a semicolon delimiter, a 16-digit integer), and how to convert between them.',
   'csv-scientific-notation': 'Why Excel shows long CSV values as 1.23E+15, what Microsoft documents about the 15-digit truncation, and the three fixes that keep the original digits.',
   'quotes-in-csv-files': "RFC 4180's quoting rules in plain language, which fields need quotes, and what a naive split does to a row we wrote with a standard CSV writer.",
   'why-is-my-csv-larger-than-xlsx': "An XLSX is a ZIP archive and a CSV is raw text. Measured sizes for two datasets, the internal parts that explain the gap, and what gzip does to the comparison.",
@@ -364,6 +370,8 @@ export const POST_DATES: Record<string, string> = {
   'open-csv-file-in-linux': '2026-10-08',
   'open-csv-file-in-javascript': '2026-10-09',
   'open-csv-file-in-r': '2026-10-09',
+  'ai-csv-editor': '2026-10-11',
+  'csv-vs-json': '2026-10-11',
 };
 
 /** 全站文章 slug 列表(顺序固定,用于轮转) */
