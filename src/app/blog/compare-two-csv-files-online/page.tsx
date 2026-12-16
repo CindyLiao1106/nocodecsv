@@ -348,7 +348,7 @@ export default function BlogPost() {
           <p className="text-blue-100 mb-5">
             Upload two CSV files and ask what changed. No signup needed.
           </p>
-          <Link href="/dashboard">
+          <Link href="/tools/csv-analyzer">
             <Button size="lg" variant="secondary" className="text-base px-8">
               Compare Your CSV Files Free
             </Button>

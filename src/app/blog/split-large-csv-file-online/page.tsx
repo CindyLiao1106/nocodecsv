@@ -204,7 +204,7 @@ sed -n &apos;1000002,2000001p&apos; data.csv &gt; part_2.csv</code></pre>
       <h3>What is Excel&apos;s row limit and how does splitting help?</h3>
       <p>Excel&apos;s limit is 1,048,576 rows per worksheet. If your CSV has more rows than that, split it into chunks below the limit — 500,000 rows per chunk is a safe target — and each part will open normally.</p>
       <h3>Is it safe to upload my CSV to an online splitter?</h3>
-      <p>For non-sensitive data, yes — choose a reputable service that states it deletes uploads after processing. For customer data or financial records, check the privacy policy first, or use the command-line method so the file never leaves your machine. NoCodeCSV&apos;s <Link href="/dashboard">data tools</Link> process files with privacy in mind.</p>
+      <p>For non-sensitive data, yes — choose a reputable service that states it deletes uploads after processing. For customer data or financial records, check the privacy policy first, or use the command-line method so the file never leaves your machine. NoCodeCSV&apos;s <Link href="/tools/csv-analyzer">data tools</Link> process files with privacy in mind.</p>
       {/* ===== Author byline ===== */}
       <div className="mt-8 flex items-center gap-3 border-t border-zinc-200 pt-6 text-sm text-zinc-500">
         <div className="flex h-10 w-10 items-center justify-center rounded-full bg-blue-600 font-bold text-white">NC</div>
@@ -241,7 +241,7 @@ sed -n &apos;1000002,2000001p&apos; data.csv &gt; part_2.csv</code></pre>
         <p className="text-blue-100 mb-5">By rows, by size, or by column value — every part keeps its header, and the file never leaves your computer. No signup needed.</p>
         <div className="flex flex-wrap items-center justify-center gap-3">
           <Link href="/tools/csv-splitter"><Button size="lg" variant="secondary" className="text-base px-8">Split Your CSV Free</Button></Link>
-          <Link href="/dashboard"><Button size="lg" variant="secondary" className="text-base px-8">Analyze a Chunk Free</Button></Link>
+          <Link href="/tools/csv-analyzer"><Button size="lg" variant="secondary" className="text-base px-8">Analyze a Chunk Free</Button></Link>
         </div>
       </div>
       <RelatedPosts slug="split-large-csv-file-online" />

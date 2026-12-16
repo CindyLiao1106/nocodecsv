@@ -118,6 +118,10 @@ export default function CsvSplitterPage() {
             <h1 className="text-3xl sm:text-4xl font-bold tracking-tight text-zinc-900 leading-tight">
               CSV Splitter
             </h1>
+        <nav aria-label="Tools" className="not-prose mb-6 text-sm">
+          <Link href="/tools" className="text-blue-600 hover:underline">← All CSV and spreadsheet tools</Link>
+        </nav>
+        
             <p className="mt-3 text-lg text-zinc-500 max-w-2xl mx-auto">
               Split a CSV with millions of rows into smaller files — by row count, file size, or column value. Every
               file keeps the header. The file never leaves your computer.

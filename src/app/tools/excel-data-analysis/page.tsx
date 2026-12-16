@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { Breadcrumbs } from "@/components/breadcrumbs";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Upload, Check, ArrowRight } from "lucide-react";
@@ -88,10 +89,17 @@ export default function ExcelAnalysisPage() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
       <section className="bg-gradient-to-b from-blue-50 to-white py-16 sm:py-24">
+      <div className="mx-auto max-w-6xl px-4 pt-6">
+        <Breadcrumbs items={[{ name: "Tools", href: "/tools" }, { name: "AI Excel Data Analysis" }]} />
+      </div>
         <div className="mx-auto max-w-4xl px-4 sm:px-6 text-center">
           <h1 className="text-3xl sm:text-5xl font-bold tracking-tight text-zinc-900 leading-tight">
             AI Excel Data Analysis — <span className="text-blue-600">No Formulas Required</span>
           </h1>
+        <nav aria-label="Tools" className="not-prose mb-6 text-sm">
+          <Link href="/tools" className="text-blue-600 hover:underline">← All CSV and spreadsheet tools</Link>
+        </nav>
+        
           <p className="mt-4 text-lg sm:text-xl text-zinc-500 max-w-2xl mx-auto">
             Upload any .xlsx or .xls file. Ask questions in plain English. AI handles formulas, pivot tables, and charts — instantly.
           </p>
@@ -152,7 +160,7 @@ export default function ExcelAnalysisPage() {
                 ))}
               </ul>
               <div className="mt-4">
-                <Link href="/dashboard"><Button size="sm" className="gap-1">Try Now <ArrowRight className="h-3 w-3" /></Button></Link>
+                <Link href="/tools/csv-analyzer"><Button size="sm" className="gap-1">Try Now <ArrowRight className="h-3 w-3" /></Button></Link>
               </div>
             </div>
           </div>
@@ -192,6 +200,15 @@ export default function ExcelAnalysisPage() {
               </p>
             </div>
           </div>
+          <p className="mt-8 text-zinc-600">
+            Need an Excel file rather than an analysis? If you are starting from a
+            CSV and want to hand someone a spreadsheet they can filter and format,
+            use the{" "}
+            <Link href="/tools/csv-to-excel" className="text-blue-600 underline">
+              CSV to Excel converter
+            </Link>{" "}
+            — it writes a real .xlsx in your browser and keeps leading zeros as text.
+          </p>
           <div className="mt-10 text-center">
             <Link href="/blog/how-to-analyze-csv-with-ai-free" className="text-blue-600 underline">
               Learn how AI data analysis works →
@@ -206,6 +223,7 @@ export default function ExcelAnalysisPage() {
           <h2 className="text-2xl font-bold mb-6">More free AI data tools</h2>
           <div className="flex flex-wrap justify-center gap-4">
             <Link href="/tools/csv-analyzer"><Button variant="outline">Analyze CSV Files</Button></Link>
+            <Link href="/tools/csv-to-excel"><Button variant="outline">CSV to Excel</Button></Link>
             <Link href="/tools/spreadsheet-charts"><Button variant="outline">Generate Charts</Button></Link>
             <Link href="/blog/best-ai-tools-for-excel-analysis"><Button variant="outline">Best AI Excel Tools</Button></Link>
           </div>
@@ -216,7 +234,7 @@ export default function ExcelAnalysisPage() {
         <h2 className="text-2xl sm:text-3xl font-bold">Stop fighting with Excel formulas</h2>
         <p className="mt-2 text-zinc-500">Upload, ask, get answers. Free to start.</p>
         <div className="mt-6">
-          <Link href="/dashboard"><Button size="lg" className="text-base px-10">Start Free Analysis</Button></Link>
+          <Link href="/tools/csv-analyzer"><Button size="lg" className="text-base px-10">Start Free Analysis</Button></Link>
         </div>
       </section>
     </>

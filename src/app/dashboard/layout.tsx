@@ -1,12 +1,12 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "AI Data Analysis Dashboard — Analyze CSV & Excel Online",
-  description: "Upload your CSV, Excel, or TSV file and ask questions in plain English. Get instant charts, insights, and summaries — right in your browser.",
+  title: "AI Excel & CSV Analysis Online — Free to Start | NoCodeCSV",
+  description: "Analyze Excel and CSV data in your browser: upload a file, ask in plain English, get charts and insights instantly. Free, no tokens or credits to buy.",
   alternates: { canonical: "https://nocodecsv.com/dashboard" },
   openGraph: {
-    title: "AI Data Analysis Dashboard — Analyze CSV & Excel Online",
-    description: "Upload your CSV, Excel, or TSV file and ask questions in plain English. Get instant charts and insights.",
+    title: "AI Excel & CSV Analysis Online — Free to Start",
+    description: "Upload a file, ask in plain English, get charts and insights instantly. Free to start, no tokens to buy.",
     type: "website",
     url: "https://nocodecsv.com/dashboard",
     siteName: "NoCodeCSV",
@@ -14,8 +14,8 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "AI Data Analysis Dashboard — Analyze CSV & Excel Online",
-    description: "Upload your CSV, Excel, or TSV file and ask questions in plain English.",
+    title: "AI Excel & CSV Analysis Online — Free to Start",
+    description: "Upload an Excel or CSV file and ask in plain English. Charts and insights instantly.",
   },
 };
 

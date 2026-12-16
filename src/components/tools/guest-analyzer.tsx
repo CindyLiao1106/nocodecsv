@@ -5,6 +5,7 @@ import Link from "next/link";
 import { FileSpreadsheet, ShieldCheck, ArrowRight } from "lucide-react";
 import { FileUploader } from "@/components/dashboard/file-uploader";
 import { QueryInput } from "@/components/dashboard/query-input";
+import { PaywallDialog } from "@/components/dashboard/paywall-dialog";
 import { ResultsCard } from "@/components/dashboard/results-card";
 import { ResultsChart } from "@/components/dashboard/results-chart";
 import { DataTable } from "@/components/dashboard/data-table";
@@ -40,6 +41,7 @@ export function GuestAnalyzer() {
   const [result, setResult] = useState<{ answer: string; chartData: ChartData | null } | null>(null);
   const [notice, setNotice] = useState<string>("");
   const [remaining, setRemaining] = useState<number | null>(null);
+  const [paywallOpen, setPaywallOpen] = useState(false);
   const scrollRef = useRef<HTMLDivElement>(null);
 
   const handleFileParsed = (parsed: {
@@ -68,6 +70,7 @@ export function GuestAnalyzer() {
       const data = await res.json();
       if (!res.ok) {
         setNotice(data.error || "Analysis failed. Please retry.");
+        if (res.status === 429 || /limit|quota/i.test(String(data.error || ""))) setPaywallOpen(true);
         if (data.usage && typeof data.usage.remaining === "number") setRemaining(data.usage.remaining);
         return;
       }
@@ -156,9 +159,18 @@ export function GuestAnalyzer() {
               {notice && (
                 <div className="mt-6 rounded-lg border border-amber-200 bg-amber-50 p-4 text-sm text-amber-800">
                   <p>{notice}</p>
-                  <Link href="/sign-up" className="mt-2 inline-flex items-center gap-1 font-medium text-blue-700 underline">
-                    Create a free account <ArrowRight className="h-3 w-3" />
-                  </Link>
+                  <div className="mt-2 flex flex-wrap items-center gap-x-4 gap-y-1">
+                    <Link href="/sign-up" className="inline-flex items-center gap-1 font-medium text-blue-700 underline">
+                      Create a free account <ArrowRight className="h-3 w-3" />
+                    </Link>
+                    <button
+                      type="button"
+                      onClick={() => setPaywallOpen(true)}
+                      className="font-medium text-blue-700 underline"
+                    >
+                      Or go unlimited now
+                    </button>
+                  </div>
                 </div>
               )}
 
@@ -173,7 +185,15 @@ export function GuestAnalyzer() {
                     <Link href="/sign-up" className="font-medium text-blue-600 underline">
                       Sign in free
                     </Link>{" "}
-                    for 3 a day, saved history and exports.
+                    for 3 a day, or{" "}
+                    <button
+                      type="button"
+                      onClick={() => setPaywallOpen(true)}
+                      className="font-medium text-blue-600 underline"
+                    >
+                      go unlimited for $15/mo
+                    </button>
+                    .
                   </p>
                 </div>
               )}
@@ -181,6 +201,12 @@ export function GuestAnalyzer() {
           </div>
         )}
       </div>
+      <PaywallDialog
+        open={paywallOpen}
+        onOpenChange={setPaywallOpen}
+        limit={2}
+        scope="guest"
+      />
     </section>
   );
 }

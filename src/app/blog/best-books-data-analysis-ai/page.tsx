@@ -4,7 +4,7 @@ import { Button } from "@/components/ui/button";
 import { RelatedPosts } from "@/components/blog/related-posts";
 
 export const metadata: Metadata = {
-  title: "Best Books to Learn Data Analysis with AI (2026)",
+  title: "Best Data Analysis Books (2025 & 2026) to Learn with AI",
   description:
     "What each kind of data analysis book actually teaches, how to tell a current book from an outdated one, and how to pair reading with AI so it sticks.",
   keywords: [
@@ -21,7 +21,7 @@ export const metadata: Metadata = {
     canonical: "https://nocodecsv.com/blog/best-books-data-analysis-ai",
   },
   openGraph: {
-    title: "Best Books to Learn Data Analysis with AI (2026)",
+    title: "Best Data Analysis Books (2025 & 2026) to Learn with AI",
     description:
       "Which data analysis books are worth buying in 2026, how to check whether a book is still current, and how to use AI as a tutor so you finish it instead of abandoning it at chapter three.",
     type: "article",
@@ -34,7 +34,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Best Books to Learn Data Analysis with AI (2026)",
+    title: "Best Data Analysis Books (2025 & 2026) to Learn with AI",
     description:
       "Pick by the skill you are missing, not by the star rating: a category-by-category guide to data analysis books, plus how to read them with an AI tutor.",
   },
@@ -43,7 +43,7 @@ export const metadata: Metadata = {
 const jsonLd = {
   "@context": "https://schema.org",
   "@type": "Article",
-  headline: "Best Books to Learn Data Analysis with AI (2026)",
+  headline: "Best Data Analysis Books (2025 & 2026) to Learn with AI",
   description:
     "A category-by-category guide to data analysis books in 2026: what each type of book teaches, a four-question filter for judging whether a book is current and useful, and how to pair reading with AI so the skills transfer to your own data.",
   url: "https://nocodecsv.com/blog/best-books-data-analysis-ai",
@@ -154,7 +154,7 @@ export default function BlogPost() {
       />
       <article className="mx-auto max-w-3xl px-4 sm:px-6 py-12 prose prose-zinc prose-lg">
         <p className="text-blue-600 font-medium">🧠 AI &amp; Analysis · 11 min read</p>
-        <h1>Best Books to Learn Data Analysis with AI (2026)</h1>
+        <h1>Best Data Analysis Books (2025 & 2026) to Learn with AI</h1>
 
         <p>
           <strong>

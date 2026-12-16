@@ -241,7 +241,7 @@ read_csv_chunked("big.csv", DataFrameCallback$new(function(chunk, pos) {
       <div className="not-prose my-10 rounded-2xl bg-blue-600 p-8 text-center text-white">
         <h2 className="text-2xl font-bold mb-3">Inspect a CSV Without a Script</h2>
         <p className="text-blue-100 mb-5">Upload any CSV and read it as a clean table in seconds. No signup needed.</p>
-        <Link href="/dashboard"><Button size="lg" variant="secondary" className="text-base px-8">Open a CSV Free</Button></Link>
+        <Link href="/tools/csv-analyzer"><Button size="lg" variant="secondary" className="text-base px-8">Open a CSV Free</Button></Link>
       </div>
       <RelatedPosts slug="open-csv-file-in-r" />
     </article>

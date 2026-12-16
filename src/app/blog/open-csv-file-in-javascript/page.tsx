@@ -201,7 +201,7 @@ Papa.parse(file, { header: true, skipEmptyLines: true,
 import { csvParse } from "d3-dsv";
 const rows = csvParse(text);
 `}</code></pre>
-      <p>Any of these beats a hand-rolled parser, but if you only need to look at the data rather than ship code, <Link href="/tools/csv-analyzer">the free CSV analyzer</Link> reads it in the browser with nothing to install. To turn the records into JSON, <Link href="/blog/convert-csv-to-json">converting CSV to JSON</Link> covers the mapping, and the <Link href="/tools/json-csv-converter">JSON ⇄ CSV converter</Link> does it interactively.</p>
+      <p>Any of these beats a hand-rolled parser, but if you only need to look at the data rather than ship code, <Link href="/tools/csv-analyzer">the free CSV analyzer</Link> reads it in the browser with nothing to install. To turn the records into JSON, <Link href="/blog/csv-to-json-free-online">converting CSV to JSON</Link> covers the mapping, and the <Link href="/tools/json-csv-converter">JSON ⇄ CSV converter</Link> does it interactively.</p>
 
       <h2>Headers, the BOM, and empty trailing lines</h2>
       <p>Three small details cause most &quot;it parsed but the fields are wrong&quot; reports.</p>
@@ -260,7 +260,7 @@ console.log(records.length);   // records, not lines
       <div className="not-prose my-10 rounded-2xl bg-blue-600 p-8 text-center text-white">
         <h2 className="text-2xl font-bold mb-3">Inspect a CSV Without Writing Code</h2>
         <p className="text-blue-100 mb-5">Upload any CSV and read it as a clean table in seconds. No signup needed.</p>
-        <Link href="/dashboard"><Button size="lg" variant="secondary" className="text-base px-8">Open a CSV Free</Button></Link>
+        <Link href="/tools/csv-analyzer"><Button size="lg" variant="secondary" className="text-base px-8">Open a CSV Free</Button></Link>
       </div>
       <RelatedPosts slug="open-csv-file-in-javascript" />
     </article>

@@ -569,7 +569,7 @@ export default function BlogPost() {
                 See the Agent-Ready Service
               </Button>
             </Link>
-            <Link href="/dashboard">
+            <Link href="/tools/csv-analyzer">
               <Button size="lg" variant="secondary" className="text-base px-8">
                 Try the CSV Analyzer
               </Button>

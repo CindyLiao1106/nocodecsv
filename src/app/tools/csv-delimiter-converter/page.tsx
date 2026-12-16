@@ -118,6 +118,10 @@ export default function CsvDelimiterConverterPage() {
             <h1 className="text-3xl sm:text-4xl font-bold tracking-tight text-zinc-900 leading-tight">
               CSV Delimiter Converter
             </h1>
+        <nav aria-label="Tools" className="not-prose mb-6 text-sm">
+          <Link href="/tools" className="text-blue-600 hover:underline">← All CSV and spreadsheet tools</Link>
+        </nav>
+        
             <p className="mt-3 text-lg text-zinc-500 max-w-2xl mx-auto">
               Swap commas for semicolons, tabs, pipes, or anything else — right in your browser. The file never
               leaves your computer.
@@ -317,7 +321,7 @@ export default function CsvDelimiterConverterPage() {
               <Button variant="outline">CSV Analyzer</Button>
             </Link>
             <Link href="/tools/spreadsheet-charts">
-              <Button variant="outline">Chart Generator</Button>
+              <Button variant="outline">Chart Maker</Button>
             </Link>
             <Link href="/ai-analytics-statistics">
               <Button variant="outline">AI Analytics Statistics</Button>

@@ -8,10 +8,10 @@ export function CTA() {
         Ready to stop wrestling with spreadsheets?
       </h2>
       <p className="mt-4 text-lg text-zinc-500 max-w-lg mx-auto">
-        Your first 3 analyses are free. No credit card required.
+        Free, no account needed. Your file is parsed in the browser and never uploaded.
       </p>
       <div className="mt-8">
-        <Link href="/dashboard">
+        <Link href="/tools/csv-analyzer">
           <Button size="lg" className="text-base px-10">
             Start Analyzing Now — Free
           </Button>

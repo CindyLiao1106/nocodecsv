@@ -152,6 +152,32 @@ export default function BlogPost() {
         <li><strong>AI data tools</strong> parse CSV quickly and reliably — which is why our <Link href="/tools/csv-analyzer">free AI CSV analyzer</Link> and <Link href="/tools/excel-data-analysis">Excel analysis tool</Link> accept both formats</li>
       </ul>
       <p>In short: if you need to move data <em>out</em> of Excel into another system, CSV is almost always the answer.</p>
+      <table className="w-full">
+        <thead>
+          <tr>
+            <th>Method</th>
+            <th>Pros</th>
+            <th>Cons</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Excel Save As</td>
+            <td>No extra software, preserves formulas (as values)</td>
+            <td>Only active sheet, encoding tricky</td>
+          </tr>
+          <tr>
+            <td>Google Sheets</td>
+            <td>Handles multiple sheets, UTF-8 safe</td>
+            <td>Requires internet, file size limits</td>
+          </tr>
+          <tr>
+            <td>Online Converter</td>
+            <td>Quick, no install</td>
+            <td>Privacy concerns, ads</td>
+          </tr>
+        </tbody>
+      </table>
 
       <h2>Method 1: Excel&apos;s Built-in &quot;Save As CSV&quot; (Free, No Install)</h2>
       <p>You already own Excel, so start here. The trick is choosing the <strong>right</strong> CSV option:</p>
@@ -186,7 +212,7 @@ export default function BlogPost() {
       <p>If you&apos;re already staring at a garbled file, don&apos;t re-type it — read our dedicated guide on <Link href="/blog/fix-garbled-csv-in-excel">fixing garbled CSV files in Excel</Link>.</p>
 
       <h2>Where These Limits Come From</h2>
-      <p>Two references are worth knowing. Microsoft&apos;s <strong>Excel specifications and limits</strong> page documents the worksheet cap at 1,048,576 rows by 16,384 columns — which is why an oversized export can silently truncate. And the CSV format itself is described in <strong>RFC 4180</strong>, including the rule that any field containing a comma, a double quote or a line break must be wrapped in double quotes. Both are the reason a plain rename from .xlsx to .csv is not always enough.</p>
+      <p>Two references are worth knowing. Microsoft&apos;s <a href="https://support.microsoft.com/en-us/office/excel-specifications-and-limits-1672b34d-7043-467e-8e27-269d656771c3" className="underline hover:text-zinc-900" rel="noopener"><strong>Excel specifications and limits</strong></a> page documents the worksheet cap at 1,048,576 rows by 16,384 columns — which is why an oversized export can silently truncate. And the CSV format itself is described in <a href="https://www.rfc-editor.org/rfc/rfc4180" className="underline hover:text-zinc-900" rel="noopener"><strong>RFC 4180</strong></a>, including the rule that any field containing a comma, a double quote or a line break must be wrapped in double quotes. Both are the reason a plain rename from .xlsx to .csv is not always enough.</p>
 
       <h2>Frequently Asked Questions</h2>
       <h3>Does converting Excel to CSV keep my formulas?</h3>
@@ -233,8 +259,13 @@ export default function BlogPost() {
       <div className="not-prose my-10 rounded-2xl bg-blue-600 p-8 text-center text-white">
         <h2 className="text-2xl font-bold mb-3">Got a CSV Ready? Analyze It Free</h2>
         <p className="text-blue-100 mb-5">Upload your converted file and ask questions in plain English. No signup needed for your first analysis.</p>
-        <Link href="/dashboard"><Button size="lg" variant="secondary" className="text-base px-8">Analyze Your CSV Free</Button></Link>
+        <Link href="/tools/csv-analyzer"><Button size="lg" variant="secondary" className="text-base px-8">Analyze Your CSV Free</Button></Link>
       </div>
+      <p className="text-zinc-700 leading-relaxed mt-6">
+        If you need the other direction — turning a CSV into a workbook with real columns and types — the <Link className="text-blue-600 underline" href="/tools/csv-to-excel">CSV to Excel converter</Link> does it in the browser, with no upload to a server.
+      </p>
+
+
       <RelatedPosts slug="convert-excel-to-csv-free-online" />
     </article>
     </>

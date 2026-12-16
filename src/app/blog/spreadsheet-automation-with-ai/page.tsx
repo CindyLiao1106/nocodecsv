@@ -196,9 +196,10 @@ export default function BlogPost() {
       <div className="not-prose my-10 rounded-2xl bg-blue-600 p-8 text-center text-white">
         <h2 className="text-2xl font-bold mb-3">Automate Your First Analysis</h2>
         <p className="text-blue-100 mb-5">Free. No signup. 3 analyses per day.</p>
-        <Link href="/dashboard"><Button size="lg" variant="secondary" className="text-base px-8">Try Free Automation</Button></Link>
+        <Link href="/tools/csv-analyzer"><Button size="lg" variant="secondary" className="text-base px-8">Try Free Automation</Button></Link>
       </div>
       <RelatedPosts slug="spreadsheet-automation-with-ai" />
+      <p className="mb-4">Start small, think big.</p>
     </article>
     </>
   );

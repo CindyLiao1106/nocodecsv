@@ -474,6 +474,11 @@ ORDER BY revenue DESC;`}</code>
           </a>
         </p>
       </section>
+      <p className="text-zinc-700 leading-relaxed mt-6">
+        When a file passes Excel's row limit, the practical move is either to split it or to read it somewhere else. If you only need the numbers, the <Link className="text-blue-600 underline" href="/tools/csv-to-excel">CSV to Excel converter</Link> handles files Excel refuses to open.
+      </p>
+
+
 
         <RelatedPosts slug="excel-row-limit" />
       </article>

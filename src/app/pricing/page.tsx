@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { Breadcrumbs } from "@/components/breadcrumbs";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
@@ -66,9 +67,60 @@ const plans = [
   },
 ];
 
+/**
+ * FAQ(2026-10-17 加,补薄页)。
+ * 口径全部来自站上既有事实:免费 3 次/天(lib/quota DAILY_FREE_LIMIT)、格式见上传组件、
+ * 取消与退款照 /terms 第 4/5 条、企业电汇见下方 XTransfer 区块 —— 没有新增任何承诺。
+ */
+const FAQS = [
+  {
+    q: "Do I need an account to try it?",
+    a: "No. The free tier works without signing up: open the dashboard, drop in a file, ask a question. You only meet a checkout when you want the daily cap removed.",
+  },
+  {
+    q: "What exactly counts as one analysis?",
+    a: "One question about one file. Asking a second question about the same file is a second analysis, because the model reads your data again. The free tier allows 3 analyses per day and resets the next day.",
+  },
+  {
+    q: "Which file formats are supported?",
+    a: "CSV, TSV and Excel workbooks (.xlsx and .xls). Pro also accepts JSON. Files are parsed in your browser, so nothing is uploaded as a file attachment.",
+  },
+  {
+    q: "Is my data stored or used to train anything?",
+    a: "No dataset is kept. Your file is read on your device, only the text needed for the answer is sent for analysis, and nothing is retained afterwards as a profile of you. The terms of use set out the same position.",
+  },
+  {
+    q: "Can I cancel, and what happens to the rest of the month?",
+    a: "You can cancel at any time. Cancellation takes effect at the end of the current billing period and there are no partial refunds for the unused part of a period.",
+  },
+  {
+    q: "What if it turns out not to be useful?",
+    a: "A refund requested within 7 days of payment is refunded in full; requests after that are handled case by case. Both points are written into the terms of use rather than left to a support conversation.",
+  },
+  {
+    q: "Do you invoice companies, or only take cards?",
+    a: "Both. Subscriptions go through PayPal checkout, and companies can pay by USD wire transfer through XTransfer with a formal invoice for your accounting — the enterprise block below explains how to ask.",
+  },
+];
+
 export default function PricingPage() {
+  const faqJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: FAQS.map((f) => ({
+      "@type": "Question",
+      name: f.q,
+      acceptedAnswer: { "@type": "Answer", text: f.a },
+    })),
+  };
+
   return (
     <div className="mx-auto max-w-6xl px-4 sm:px-6 py-16">
+      <Breadcrumbs items={[{ name: "Pricing" }]} />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }}
+      />
       <div className="text-center">
         <h1 className="text-3xl sm:text-4xl font-bold tracking-tight">
           Simple, transparent pricing
@@ -166,6 +218,75 @@ export default function PricingPage() {
         <span>🔒 Secure PayPal checkout</span>
         <span>💳 No card details stored</span>
         <span>↩️ Cancel anytime</span>
+      </div>
+
+      {/* 2026-10-17 补:三个"真内容"区块(AdSense 五条闸门里 /pricing 只有 186 词,属薄页)。
+          只写站上能核实的事实:一题=一次分析、免费档 3 次/天、取消与退款口径照 Terms、
+          大文件为什么可能要拆(浏览器解析全文件,但送去分析的是有上限的文本)。 */}
+      <div className="mt-10 grid gap-5 sm:grid-cols-2">
+        <div className="rounded-2xl border border-zinc-200 bg-white p-6">
+          <h2 className="text-base font-semibold text-zinc-900">What counts as one analysis</h2>
+          <p className="mt-2 text-[13.5px] leading-relaxed text-zinc-600">
+            One analysis is <strong>one question asked about one uploaded file</strong>. Follow-up questions
+            about the same file count as separate analyses, because each one is a fresh read of your data.
+            The free tier gives you 3 per day; Pro and Business remove the daily cap.
+          </p>
+          <p className="mt-2 text-[13.5px] leading-relaxed text-zinc-600">
+            You do not need an account to try it — open the dashboard, drop a file in, ask a question.
+          </p>
+        </div>
+
+        <div className="rounded-2xl border border-zinc-200 bg-white p-6">
+          <h2 className="text-base font-semibold text-zinc-900">How your file is handled</h2>
+          <ul className="mt-2 space-y-1.5 text-[13.5px] leading-relaxed text-zinc-600">
+            <li>
+              <strong>Parsed in your browser.</strong> CSV, TSV and Excel sheets are read on your device, not
+              uploaded as a file.
+            </li>
+            <li>
+              <strong>Only the text needed for the answer is sent.</strong> There is a limit on how much text
+              goes to the model in one request, so extremely large or very wide files may need splitting
+              first — the file splitter does that in the browser.
+            </li>
+            <li>
+              <strong>No account, no stored dataset.</strong> Nothing is kept after your session to build a
+              profile or resell.
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <div className="mt-5 rounded-2xl border border-zinc-200 bg-white p-6">
+        <h2 className="text-base font-semibold text-zinc-900">Which plan actually fits</h2>
+        <div className="mt-2 grid gap-3 text-[13.5px] leading-relaxed text-zinc-600 sm:grid-cols-3">
+          <p>
+            <strong className="text-zinc-900">Free</strong> — a file a few times a week. One-off cleanups,
+            a quick pattern check, a chart for a slide.
+          </p>
+          <p>
+            <strong className="text-zinc-900">Pro</strong> — data is part of your day: bigger exports,
+            repeated questions, and you want the chat history kept so you can pick a thread back up.
+          </p>
+          <p>
+            <strong className="text-zinc-900">Business</strong> — several people on the same files, and you
+            need the API or custom prompts rather than clicking through the dashboard.
+          </p>
+        </div>
+      </div>
+
+      {/* FAQ —— 可见内容与 FAQPage schema 同源(只答站上已写明的口径) */}
+      <div className="mt-10">
+        <h2 className="text-xl font-semibold tracking-tight text-zinc-900">Questions people ask before paying</h2>
+        <div className="mt-4 divide-y divide-zinc-100 border-y border-zinc-100">
+          {FAQS.map((f) => (
+            <details key={f.q} className="group py-4">
+              <summary className="cursor-pointer list-none text-[15px] font-medium text-zinc-900">
+                {f.q}
+              </summary>
+              <p className="mt-2 text-[13.5px] leading-relaxed text-zinc-600">{f.a}</p>
+            </details>
+          ))}
+        </div>
       </div>
 
       {/* XTransfer 企业收款 */}

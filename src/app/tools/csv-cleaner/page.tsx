@@ -118,6 +118,10 @@ export default function CsvCleanerPage() {
             <h1 className="text-3xl sm:text-4xl font-bold tracking-tight text-zinc-900 leading-tight">
               CSV Cleaner
             </h1>
+        <nav aria-label="Tools" className="not-prose mb-6 text-sm">
+          <Link href="/tools" className="text-blue-600 hover:underline">← All CSV and spreadsheet tools</Link>
+        </nav>
+        
             <p className="mt-3 text-lg text-zinc-500 max-w-2xl mx-auto">
               Clean a messy CSV in one click — invisible spaces, blank rows, duplicate rows, and
               untidy headers, fixed before you download. The file never leaves your computer.

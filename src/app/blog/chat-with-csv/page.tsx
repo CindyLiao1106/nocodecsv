@@ -117,7 +117,8 @@ export default function BlogPost() {
       <p>Strip sensitive columns first and check the tool&apos;s policy — see <Link href="/privacy">our privacy page</Link>.</p>
 
       <p className="mt-8"><Link href="/">Chat with your CSV now — it&apos;s free</Link>.</p>
-      </article>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://nocodecsv.com"}, {"@type": "ListItem", "position": 2, "name": "Blog", "item": "https://nocodecsv.com/blog"}, {"@type": "ListItem", "position": 3, "name": "Chat With Csv", "item": "https://nocodecsv.com/blog/chat-with-csv"}]}) }} />
+</article>
     </>
   );
 }

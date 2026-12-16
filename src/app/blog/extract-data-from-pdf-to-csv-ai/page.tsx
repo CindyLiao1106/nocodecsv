@@ -384,12 +384,18 @@ export default function BlogPost() {
           <p className="text-blue-100 mb-5">
             Upload your CSV and ask questions in plain English. No signup needed.
           </p>
-          <Link href="/dashboard">
+          <Link href="/tools/csv-analyzer">
             <Button size="lg" variant="secondary" className="text-base px-8">
               Analyze Your CSV Free
             </Button>
           </Link>
         </div>
+        <p>
+          If you would rather skip the copy-paste, the <Link href="/tools/invoice-scanner">invoice scanner</Link> reads a
+          digital PDF invoice in your browser and outputs exactly the layout described above — vendor, invoice number,
+          both dates, subtotal, tax, total, and one row per line item — as a CSV you can open in a spreadsheet.
+        </p>
+
         <RelatedPosts slug="extract-data-from-pdf-to-csv-ai" />
       </article>
     </>

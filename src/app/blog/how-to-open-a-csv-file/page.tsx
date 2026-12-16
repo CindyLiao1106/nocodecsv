@@ -247,7 +247,7 @@ export default function BlogPost() {
       <div className="not-prose my-10 rounded-2xl bg-blue-600 p-8 text-center text-white">
         <h2 className="text-2xl font-bold mb-3">Open Your CSV Right Now — Free</h2>
         <p className="text-blue-100 mb-5">Upload any CSV and read it as a clean table in seconds. No signup needed.</p>
-        <Link href="/dashboard"><Button size="lg" variant="secondary" className="text-base px-8">Open a CSV Free</Button></Link>
+        <Link href="/tools/csv-analyzer"><Button size="lg" variant="secondary" className="text-base px-8">Open a CSV Free</Button></Link>
       </div>
       <RelatedPosts slug="how-to-open-a-csv-file" />
     </article>

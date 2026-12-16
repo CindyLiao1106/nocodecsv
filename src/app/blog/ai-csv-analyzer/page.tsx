@@ -4,14 +4,14 @@ import { Button } from "@/components/ui/button";
 import { RelatedPosts } from "@/components/blog/related-posts";
 
 export const metadata: Metadata = {
-  title: "AI CSV Analyzer: Analyze Any CSV in Plain English (Free)",
-  description: "Upload a CSV and ask questions in plain English. An AI CSV analyzer answers with numbers, summaries and charts — no formulas, no code, nothing to install.",
+  title: "How AI CSV Analysis Works: From Row to Answer",
+  description: "What actually happens between uploading a CSV and getting a sentence back: parsing, type detection, which columns a question needs, and when a plain count is the better answer. No formulas, no code.",
   keywords: ["ai csv analyzer", "csv analyzer ai", "csv ai analysis", "ai csv analysis", "analyze csv with ai", "csv analysis ai tool", "ai tool for csv files"],
   alternates: { canonical: "https://nocodecsv.com/blog/ai-csv-analyzer" },
   openGraph: {
     images: [{ url: "https://nocodecsv.com/og-image.png", width: 1200, height: 630, alt: "NoCodeCSV" }],
-    title: "AI CSV Analyzer — Ask CSV Questions in Plain English | NoCodeCSV",
-    description: "Upload a CSV and ask questions in plain English. An AI CSV analyzer answers with numbers, summaries and charts — no formulas, no code, nothing to install.",
+    title: "How AI CSV Analysis Works: From Row to Answer | NoCodeCSV",
+    description: "What actually happens between uploading a CSV and getting a sentence back: parsing, type detection, which columns a question needs, and when a plain count is the better answer. No formulas, no code.",
     type: "article",
     url: "https://nocodecsv.com/blog/ai-csv-analyzer",
     siteName: "NoCodeCSV",
@@ -22,8 +22,8 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "AI CSV Analyzer — Ask CSV Questions in Plain English | NoCodeCSV",
-    description: "Upload a CSV and ask questions in plain English. An AI CSV analyzer answers with numbers, summaries and charts — no formulas, no code, nothing to install.",
+    title: "How AI CSV Analysis Works: From Row to Answer | NoCodeCSV",
+    description: "What actually happens between uploading a CSV and getting a sentence back: parsing, type detection, which columns a question needs, and when a plain count is the better answer. No formulas, no code.",
     images: ["https://nocodecsv.com/og-image.png"],
   },
 };
@@ -32,7 +32,7 @@ const articleJsonLd = {
   "@context": "https://schema.org",
   "@type": "Article",
   headline: "AI CSV Analyzer: Analyze Any CSV File in Plain English",
-  description: "Upload a CSV and ask questions in plain English. An AI CSV analyzer answers with numbers, summaries and charts — no formulas, no code, nothing to install.",
+  description: "What actually happens between uploading a CSV and getting a sentence back: parsing, type detection, which columns a question needs, and when a plain count is the better answer. No formulas, no code.",
   datePublished: "2026-09-17",
   dateModified: "2026-09-17",
   author: { "@type": "Organization", name: "NoCodeCSV" },
@@ -118,7 +118,7 @@ export default function Page() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }} />
 
       <p className="text-sm text-zinc-500">Updated 2026-09-17</p>
-      <h1 className="text-3xl md:text-4xl font-bold mt-2 mb-6">AI CSV Analyzer: Analyze Any CSV File in Plain English</h1>
+      <h1 className="text-3xl md:text-4xl font-bold mt-2 mb-6">How AI CSV Analysis Works: From Row to Answer</h1>
       <p className="text-lg text-zinc-700 leading-relaxed">If you have ever opened a 40,000-row CSV and realised the answer you need is buried in it, an AI CSV analyzer is the shortest path from file to answer. You upload the file, type a question the way you would ask a colleague, and the tool returns a number, a short explanation and often a chart.</p>
 
         <h2 className="text-2xl font-semibold mt-10 mb-4">What an AI CSV analyzer actually does</h2>

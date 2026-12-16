@@ -253,7 +253,15 @@ export default function Page() {
         <li className="ml-5 list-disc">Unicode standard, U+0009 CHARACTER TABULATION.</li>
       </ul>
 
-      <h2 className="text-2xl font-semibold mt-12 mb-4">Related reading</h2>
+            <p className="text-zinc-700 leading-relaxed mt-6">
+        Whichever delimiter you settle on, the analysis step is the same once the
+        file parses cleanly: an <Link className="text-blue-600 underline" href="/tools/csv-analyzer">AI CSV analyzer</Link>{" "}
+        reads the columns and answers questions about them in plain English — totals,
+        comparisons, outliers — without a formula or a script. If a TSV still opens
+        as one column, fix the delimiter first, then analyse.
+      </p>
+
+<h2 className="text-2xl font-semibold mt-12 mb-4">Related reading</h2>
       <div className="mt-6">
         <Link className="text-blue-600 underline" href="/blog/csv-delimiter-options">CSV Delimiter Options: Comma, Semicolon, Tab, Pipe Explained</Link>
       </div>

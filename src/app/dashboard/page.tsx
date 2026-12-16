@@ -4,6 +4,7 @@ import { useState, useRef, useEffect } from "react";
 import { useUser } from "@clerk/nextjs";
 import { FileUploader } from "@/components/dashboard/file-uploader";
 import { QueryInput } from "@/components/dashboard/query-input";
+import { PaywallDialog } from "@/components/dashboard/paywall-dialog";
 import { ResultsCard } from "@/components/dashboard/results-card";
 import { ResultsChart } from "@/components/dashboard/results-chart";
 import { DataTable } from "@/components/dashboard/data-table";
@@ -20,6 +21,7 @@ export default function DashboardPage() {
   const [result, setResult] = useState<{ answer: string; chartData: any } | null>(null);
   const [sampleRows, setSampleRows] = useState<Record<string, string>[]>([]);
   const [usage, setUsage] = useState<{ used: number; remaining: number; limit: number; isPro: boolean } | null>(null);
+  const [paywallOpen, setPaywallOpen] = useState(false);
   const scrollRef = useRef<HTMLDivElement>(null);
 
   // 获取用量
@@ -45,6 +47,11 @@ export default function DashboardPage() {
 
   const handleQuery = async (question: string) => {
     if (!file) return;
+    // 额度用尽:先弹付费墙(页内,不跳页),不发请求
+    if (usage && !usage.isPro && usage.remaining <= 0) {
+      setPaywallOpen(true);
+      return;
+    }
     setLoading(true);
     setResult(null);
 
@@ -57,6 +64,10 @@ export default function DashboardPage() {
       const data = await res.json();
 
       if (!res.ok) {
+        if (res.status === 429 || /limit|quota/i.test(String(data.error || ""))) {
+          setPaywallOpen(true);
+          return;
+        }
         throw new Error(data.error || "Analysis failed");
       }
 
@@ -118,11 +129,9 @@ export default function DashboardPage() {
                 <CardContent className="pt-4 pb-4 text-center">
                   <p className="text-amber-800 font-medium">You&apos;ve used all {usage.limit} free analyses today.</p>
                   <p className="text-amber-600 text-sm mt-1">Upgrade to Pro for unlimited analyses.</p>
-                  <Link href="/pricing" className="mt-3 inline-block">
-                    <Button size="sm" className="gap-1">
-                      Upgrade to Pro <ArrowRight className="h-3 w-3" />
-                    </Button>
-                  </Link>
+                  <Button size="sm" className="mt-3 gap-1" onClick={() => setPaywallOpen(true)}>
+                    Upgrade to Pro <ArrowRight className="h-3 w-3" />
+                  </Button>
                 </CardContent>
               </Card>
             )}
@@ -188,6 +197,12 @@ export default function DashboardPage() {
           </div>
         </div>
       )}
+
+      <PaywallDialog
+        open={paywallOpen}
+        onOpenChange={setPaywallOpen}
+        limit={usage?.limit ?? 3}
+      />
     </div>
   );
 }

@@ -195,7 +195,7 @@ export default function BlogPost() {
       <p>By this point, every remaining row has been trimmed and typed, so duplicates and blanks are easier to spot and safer to judge.</p>
       <ul>
         <li><strong>Home &gt; Remove Rows &gt; Remove Duplicates</strong> compares <em>whole rows</em>. Two rows that differ in one character are both kept.</li>
-        <li>To dedupe on a key instead — say, one row per invoice number — select that column first (Ctrl-click for several), then use <strong>Remove Rows &gt; Remove Duplicates</strong>. With columns selected, the comparison uses those columns only.</li>
+        <li>To dedupe on a key instead — say, one row per invoice number — select that column first (Ctrl-click for several), then use <strong>Remove Rows &gt; Remove Duplicates</strong>. With columns selected, the comparison uses those columns only. If those invoice rows are still inside a PDF, run the <Link href="/tools/invoice-scanner">invoice scanner</Link> first so you get a table to query in the first place.</li>
         <li><strong>Home &gt; Remove Rows &gt; Remove Blank Rows</strong> deletes rows where every cell is empty. If only one column matters, filter that column and untick the blanks instead.</li>
       </ul>
       <p>Keep the original export until you have checked the result. Deduplicating a column you did not mean to deduplicate removes real records, and the buttons give no confirmation step.</p>

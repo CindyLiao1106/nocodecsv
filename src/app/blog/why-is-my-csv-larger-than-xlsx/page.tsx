@@ -471,6 +471,11 @@ export default function BlogPost() {
           XML file name extensions, retrieved the same day. The CRLF record separator is from RFC
           4180, section 2.
         </p>
+      <p className="text-zinc-700 leading-relaxed mt-6">
+        Size differences like these come from formatting, not from the data itself. If you want both formats side by side, the <Link className="text-blue-600 underline" href="/tools/csv-to-excel">CSV to Excel converter</Link> writes a real workbook from the CSV.
+      </p>
+
+
 
         <RelatedPosts slug="why-is-my-csv-larger-than-xlsx" />
       </article>

@@ -89,7 +89,7 @@ export default function AboutPage() {
         </li>
         <li>
           <Link href="/tools/spreadsheet-charts" className="text-blue-600 underline">
-            Chart Generator
+            Chart Maker
           </Link>{" "}
           — turn raw spreadsheet data into clear visualizations.
         </li>

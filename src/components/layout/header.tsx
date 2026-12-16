@@ -23,9 +23,9 @@ export function Header() {
           <Link href="/pricing" className="text-sm text-zinc-600 hover:text-zinc-900 hidden sm:block">
             Pricing
           </Link>
-          <Link href="/dashboard">
+          <Link href="/tools">
             <Button size="sm" variant="outline">
-              Dashboard
+              Tools
             </Button>
           </Link>
 

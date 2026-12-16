@@ -228,7 +228,7 @@ export default function BlogPost() {
       <div className="not-prose my-10 rounded-2xl bg-blue-600 p-8 text-center text-white">
         <h2 className="text-2xl font-bold mb-3">Chat With Your Spreadsheet — Free</h2>
         <p className="text-blue-100 mb-5">Upload your CSV or Excel file and ask your first question in plain English. No signup needed.</p>
-        <Link href="/dashboard"><Button size="lg" variant="secondary" className="text-base px-8">Analyze Your Spreadsheet Free</Button></Link>
+        <Link href="/tools/csv-analyzer"><Button size="lg" variant="secondary" className="text-base px-8">Analyze Your Spreadsheet Free</Button></Link>
       </div>
       <RelatedPosts slug="chat-with-spreadsheet-ai-free" />
     </article>

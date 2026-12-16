@@ -2,11 +2,21 @@ import type { Metadata, Viewport } from "next";
 import { ClerkProvider } from "@clerk/nextjs";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { Toaster } from "sonner";
+import Script from "next/script";
 import { Analytics } from "@vercel/analytics/next";
 import { Header } from "@/components/layout/header";
 import { Footer } from "@/components/layout/footer";
 import { AdsenseScript } from "@/components/ads/adsense-script";
+import { POST_DATES } from "@/lib/related-posts";
 import "./globals.css";
+
+/**
+ * 站点级 dateModified(2026-10-15,GEO 审计修复):
+ * 取内容注册表里最新一篇指南的日期 —— 真实、自动前移、与"内容何时更新"一致。
+ * 若注册表为空则回退到一个固定日期,绝不编造"今天"。
+ */
+const latestGuideDate =
+  Object.values(POST_DATES).filter(Boolean).sort().at(-1) ?? "2026-01-01";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://nocodecsv.com"),
@@ -82,6 +92,12 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
     url: "https://nocodecsv.com/",
     inLanguage: "en",
     publisher: { "@type": "Organization", name: "NoCodeCSV" },
+    // 2026-10-15:GEO 审计(本机 scripts/geo_audit.py,照 Sorank 免费工具公开的评分表复刻)
+    // 发现站点级 schema 里【没有任何机器可读日期】,该项直接 0 分 —— 而 AI 引擎判断
+    // "这内容还新不新"恰恰靠 datePublished / dateModified。
+    // 用内容注册表里【最新一篇文章】的日期当 dateModified:它是真实的内容更新日,
+    // 且随新文章自动前移,不需要手工维护,也不会因为重部署就跳到"今天"。
+    dateModified: latestGuideDate,
   };
   return (
     <ClerkProvider
@@ -101,6 +117,14 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
             <AdsenseScript />
             {/* Vercel Web Analytics: 只在 Vercel 项目里启用后才会真正上报 */}
             <Analytics />
+            {/* Cloudflare Web Analytics(免 cookie): 由 CF 账号 RUM 站点提供 token,
+                nocodecsv 托管在 Vercel(非 CF zone),zone 级自动注入不生效,故手动挂。
+                2026-10-13 夜班 U33② */}
+            <Script
+              src="https://static.cloudflareinsights.com/beacon.min.js"
+              data-cf-beacon='{"token": "0874fd6c348649f895fff4681a6874b5"}'
+              strategy="afterInteractive"
+            />
             <script
               type="application/ld+json"
               dangerouslySetInnerHTML={{ __html: JSON.stringify(orgJsonLd) }}
@@ -110,6 +134,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
               dangerouslySetInnerHTML={{ __html: JSON.stringify(webSiteJsonLd) }}
             />
           </TooltipProvider>
+        <script src="https://geocheckly.com/track.js" defer />
         </body>
       </html>
     </ClerkProvider>

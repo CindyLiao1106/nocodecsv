@@ -233,8 +233,13 @@ export default function BlogPost() {
       <div className="not-prose my-10 rounded-2xl bg-blue-600 p-8 text-center text-white">
         <h2 className="text-2xl font-bold mb-3">Encoding Headache Over? Analyze the Data</h2>
         <p className="text-blue-100 mb-5">Our AI reads UTF-8 CSV files perfectly — upload, ask, get answers and charts.</p>
-        <Link href="/dashboard"><Button size="lg" variant="secondary" className="text-base px-8">Analyze Your CSV Free</Button></Link>
+        <Link href="/tools/csv-analyzer"><Button size="lg" variant="secondary" className="text-base px-8">Analyze Your CSV Free</Button></Link>
       </div>
+      <p className="text-zinc-700 leading-relaxed mt-6">
+        Once the characters read correctly, keep them that way: the <Link className="text-blue-600 underline" href="/tools/csv-to-excel">CSV to Excel converter</Link> carries UTF-8 through the conversion instead of re-guessing the encoding.
+      </p>
+
+
       <RelatedPosts slug="fix-garbled-csv-in-excel" />
     </article>
     </>

@@ -177,7 +177,7 @@ export default function BlogPost() {
       <p>Ask your tool to <em>&quot;trim all whitespace, standardize dates to ISO format, remove $ from price column, and normalize category names to title case&quot;</em>. These are simple operations, but doing them by hand across thousands of rows is misery — AI does them in seconds.</p>
 
       <h2>Step 5: Validate With AI Before You Analyze</h2>
-      <p>After cleaning, do a final sanity pass. Ask questions like: <em>&quot;How many rows remain? Are there still blanks in the date column? What is the total in the amount column?&quot;</em> — and compare against your expectations. Then verify with a quick visual check using the <Link href="/tools/spreadsheet-charts">AI chart generator</Link> so you can see the shape of the data before building anything on it.</p>
+      <p>After cleaning, do a final sanity pass. Ask questions like: <em>&quot;How many rows remain? Are there still blanks in the date column? What is the total in the amount column?&quot;</em> — and compare against your expectations. Then verify with a quick visual check using the <Link href="/tools/spreadsheet-charts">chart maker</Link> so you can see the shape of the data before building anything on it.</p>
       <p>Once the file is clean, the fun part begins. Upload it to the <Link href="/tools/csv-analyzer">free AI CSV analyzer</Link> and start asking real business questions in plain English — the answers you get will finally be trustworthy.</p>
 
       <h2>Common Cleaning Mistakes to Avoid</h2>
@@ -235,7 +235,7 @@ export default function BlogPost() {
         <p className="text-blue-100 mb-5">Upload a messy CSV and let AI clean, dedupe, and standardize it. No signup needed.</p>
         <div className="flex flex-wrap items-center justify-center gap-3">
           <Link href="/tools/csv-cleaner"><Button size="lg" variant="secondary" className="text-base px-8">Clean the CSV Free</Button></Link>
-          <Link href="/dashboard"><Button size="lg" variant="secondary" className="text-base px-8">Start Cleaning Free</Button></Link>
+          <Link href="/tools/csv-analyzer"><Button size="lg" variant="secondary" className="text-base px-8">Start Cleaning Free</Button></Link>
         </div>
       </div>
       <RelatedPosts slug="how-to-clean-dirty-csv-data" />

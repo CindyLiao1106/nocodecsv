@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { Breadcrumbs } from "@/components/breadcrumbs";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Upload, MessageSquare, BarChart3, ArrowRight, Check } from "lucide-react";
@@ -7,13 +8,13 @@ import { Upload, MessageSquare, BarChart3, ArrowRight, Check } from "lucide-reac
 import { ToolAnimation } from "@/components/tools/tool-animation";
 import { GuestAnalyzer } from "@/components/tools/guest-analyzer";
 export const metadata: Metadata = {
-  title: "Free AI CSV Analyzer — Analyse CSV & Chat With Your Data",
-  description: "Analyse a CSV file with AI in plain English — ask questions, get charts, no SQL or Python. Works as an AI CSV analyser and a chat-with-CSV tool. Free to start.",
-  keywords: ["free AI CSV analyzer", "CSV data analysis AI", "analyze CSV online free", "AI CSV tool", "chat with CSV", "CSV insights generator"],
+  title: "AI CSV Analysis — Analyze CSV Files With AI in Plain English",
+  description: "Run AI CSV analysis on any file: upload a CSV, ask questions in plain English, get charts and answers. Analyze CSV with AI — no SQL, no Python, free to start.",
+  keywords: ["ai csv analysis", "ai csv analyzer", "analyze csv with ai", "analyze csv files online", "chat with csv", "ai for csv"],
   alternates: { canonical: "https://nocodecsv.com/tools/csv-analyzer" },
   openGraph: {
     images: [{ url: "https://nocodecsv.com/og-image.png", width: 1200, height: 630, alt: "NoCodeCSV" }],
-    title: "Free AI CSV Analyzer — Analyse CSV & Chat With Your Data",
+    title: "AI CSV Analysis — Analyze CSV Files With AI in Plain English",
     description: "Analyse CSV with AI: ask questions, get charts. No coding required.",
     type: "website",
     url: "https://nocodecsv.com/tools/csv-analyzer",
@@ -22,7 +23,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Free AI CSV Analyzer — Analyse CSV & Chat With Your Data",
+    title: "AI CSV Analysis — Analyze CSV Files With AI in Plain English",
     description: "Analyse CSV with AI: ask questions, get charts. No coding required.",
   },
 };
@@ -92,6 +93,30 @@ const jsonLd = {
         },
         {
           "@type": "Question",
+          name: "What is an AI CSV analyzer?",
+          acceptedAnswer: {
+            "@type": "Answer",
+            text: "An AI CSV analyzer reads the column headers and value types in your file, then answers a plain-English question about the data — totals, comparisons, outliers, trends — and returns the chart or table alongside the number. It is not a spreadsheet: you do not write formulas, and you do not need to know the schema in advance.",
+          },
+        },
+        {
+          "@type": "Question",
+          name: "Can I analyze a CSV with AI for free?",
+          acceptedAnswer: {
+            "@type": "Answer",
+            text: "Yes. NoCodeCSV runs two analyses a day with no account, no email and no card. Each file can be up to 25MB, which covers tens of thousands of rows of typical export data.",
+          },
+        },
+        {
+          "@type": "Question",
+          name: "Is an AI CSV tool the same as pasting a file into ChatGPT?",
+          acceptedAnswer: {
+            "@type": "Answer",
+            text: "Not quite. Pasting text into a chat box loses the table structure and hits a message length limit; an AI CSV tool parses the file first, so column types stay intact, large files fit, and the answer arrives with a chart. The trade-off is scope: a general assistant will discuss anything, an AI CSV tool is deliberately limited to questions the data can answer.",
+          },
+        },
+        {
+          "@type": "Question",
           name: "What are the free limits?",
           acceptedAnswer: {
             "@type": "Answer",
@@ -127,10 +152,17 @@ export default function CsvAnalyzerPage() {
       />
       {/* Hero */}
       <section className="bg-gradient-to-b from-blue-50 to-white py-16 sm:py-24">
+      <div className="mx-auto max-w-6xl px-4 pt-6">
+        <Breadcrumbs items={[{ name: "Tools", href: "/tools" }, { name: "AI CSV Analysis" }]} />
+      </div>
         <div className="mx-auto max-w-4xl px-4 sm:px-6 text-center">
           <h1 className="text-3xl sm:text-5xl font-bold tracking-tight text-zinc-900 leading-tight">
-            Free AI CSV Analyzer — <span className="text-blue-600">Chat With Your Data</span>
+            AI CSV Analysis — <span className="text-blue-600">Ask Questions, Get Charts</span>
           </h1>
+        <nav aria-label="Tools" className="not-prose mb-6 text-sm">
+          <Link href="/tools" className="text-blue-600 hover:underline">← All CSV and spreadsheet tools</Link>
+        </nav>
+        
           <p className="mt-4 text-lg sm:text-xl text-zinc-500 max-w-2xl mx-auto">
             Stop wrestling with Excel formulas and Python scripts. Upload your CSV, ask questions in plain English, and let AI do the heavy lifting.
           </p>
@@ -148,7 +180,7 @@ export default function CsvAnalyzerPage() {
       </section>
 
       {/* 免注册试用器:把「no account needed」从文案变成真功能(2026-10-05) */}
-      <GuestAnalyzer />
+      <div id="tool"><GuestAnalyzer /></div>
 
       {/* 产品动图(纯 canvas,零依赖) */}
       <ToolAnimation variant="analyzer" />
@@ -186,7 +218,7 @@ export default function CsvAnalyzerPage() {
                 ))}
               </ul>
               <div className="mt-6">
-                <Link href="/dashboard">
+                <Link href="#tool">
                   <Button className="gap-2">
                     Try It Now <ArrowRight className="h-4 w-4" />
                   </Button>
@@ -405,6 +437,18 @@ export default function CsvAnalyzerPage() {
               <h3 className="font-semibold text-lg mb-2">What are the free limits?</h3>
               <p className="text-zinc-600">Two analyses a day with no account at all — no email, no credit card, and nothing stored after your question is answered. A free account adds a third daily analysis, saved history and exports; the Pro tier removes the daily cap.</p>
             </div>
+            <div>
+              <h3 className="font-semibold text-lg mb-2">What is an AI CSV analyzer?</h3>
+              <p className="text-zinc-600">An AI CSV analyzer reads the column headers and value types in your file, then answers a plain-English question about the data — totals, comparisons, outliers, trends — and returns the chart or table alongside the number. It is not a spreadsheet: you do not write formulas, and you do not need to know the schema in advance.</p>
+            </div>
+            <div>
+              <h3 className="font-semibold text-lg mb-2">Can I analyze a CSV with AI for free?</h3>
+              <p className="text-zinc-600">Yes. NoCodeCSV runs two analyses a day with no account, no email and no card. Each file can be up to 25MB, which covers tens of thousands of rows of typical export data.</p>
+            </div>
+            <div>
+              <h3 className="font-semibold text-lg mb-2">Is an AI CSV tool the same as pasting a file into ChatGPT?</h3>
+              <p className="text-zinc-600">Not quite. Pasting text into a chat box loses the table structure and hits a message length limit; an AI CSV tool parses the file first, so column types stay intact, large files fit, and the answer arrives with a chart. The trade-off is scope: a general assistant will discuss anything, an AI CSV tool is deliberately limited to questions the data can answer.</p>
+            </div>
           <div className="mt-10 text-center">
             <Link href="/blog/how-to-analyze-csv-with-ai-free" className="text-blue-600 underline">
               Read the full guide: How to analyze CSV files with AI →
@@ -428,9 +472,9 @@ export default function CsvAnalyzerPage() {
       {/* Bottom CTA */}
       <section className="py-16 text-center">
         <h2 className="text-2xl sm:text-3xl font-bold">Ready to analyze your CSV?</h2>
-        <p className="mt-2 text-zinc-500">First 3 analyses are free. No credit card required.</p>
+        <p className="mt-2 text-zinc-500">Free, no account needed — the file is parsed in your browser.</p>
         <div className="mt-6">
-          <Link href="/dashboard">
+          <Link href="#tool">
             <Button size="lg" className="text-base px-10">Start Free Analysis</Button>
           </Link>
         </div>

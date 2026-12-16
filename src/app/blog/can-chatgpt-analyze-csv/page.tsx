@@ -429,7 +429,7 @@ export default function BlogPost() {
           You can run the same test yourself without a sign-up on{" "}
           <Link href="/tools/csv-analyzer">the CSV analyzer page</Link>, and the version that keeps
           your file loaded across questions is on{" "}
-          <Link href="/dashboard">the dashboard</Link>.
+          <Link href="/tools/csv-analyzer">the dashboard</Link>.
         </p>
 
         <h2>Frequently asked questions</h2>

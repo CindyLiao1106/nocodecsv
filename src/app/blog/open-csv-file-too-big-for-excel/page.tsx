@@ -618,6 +618,11 @@ export default function BlogPost() {
           </a>
         </p>
       </section>
+      <p className="text-zinc-700 leading-relaxed mt-6">
+        If the goal is simply to see the data rather than edit it, the <Link className="text-blue-600 underline" href="/tools/csv-to-excel">CSV to Excel converter</Link> opens large CSVs without the row limit getting in the way.
+      </p>
+
+
 
         <RelatedPosts slug="open-csv-file-too-big-for-excel" />
       </article>

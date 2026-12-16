@@ -513,6 +513,11 @@ for name, frame in sheets.items():
             </Button>
           </Link>
         </div>
+      <p className="text-zinc-700 leading-relaxed mt-6">
+        Going the other way — JSON back to a spreadsheet — the tabular case is covered by the <Link className="text-blue-600 underline" href="/tools/csv-to-excel">CSV to Excel converter</Link>.
+      </p>
+
+
 
         <RelatedPosts slug="convert-excel-to-json" />
       </article>

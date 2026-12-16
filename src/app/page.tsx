@@ -29,15 +29,15 @@ function shortGuideTitle(title: string): string {
 }
 
 export const metadata: Metadata = {
-  title: "NoCodeCSV — Chat with Your CSV & Excel Files Using AI",
+  title: "NoCodeCSV — Chat With CSV & Excel Files in Plain English",
   description:
-    "Upload a CSV or Excel file and ask questions in plain English. AI generates charts, finds patterns, and summarizes your data. Free to start.",
+    "Upload a CSV or Excel file and ask questions in plain English. AI returns charts, patterns and summaries automatically — free, no credits or tokens to buy.",
   alternates: { canonical: "https://nocodecsv.com/" },
   openGraph: {
     images: [{ url: "https://nocodecsv.com/og-image.png", width: 1200, height: 630, alt: "NoCodeCSV" }],
-    title: "NoCodeCSV — Chat with Your CSV & Excel Files Using AI",
+    title: "Free AI to Analyze CSV & Excel Files — Instant Insights",
     description:
-      "Upload a CSV or Excel file and ask questions in plain English. AI generates charts, finds patterns, and summarizes your data.",
+      "Upload a CSV or Excel file, ask in plain English, and get charts, patterns and summaries automatically. Free, no tokens to buy.",
     type: "website",
     url: "https://nocodecsv.com/",
     siteName: "NoCodeCSV",
@@ -45,8 +45,8 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "NoCodeCSV — Chat with Your CSV & Excel Files Using AI",
-    description: "Upload a CSV or Excel file and ask questions in plain English. AI generates charts and insights instantly.",
+    title: "Free AI to Analyze CSV & Excel Files — Instant Insights",
+    description: "Upload a CSV or Excel file, ask in plain English, and get charts and insights instantly. Free.",
   },
 };
 
@@ -211,7 +211,8 @@ export default function Home() {
               <ul className="space-y-2 text-sm text-zinc-600">
                 <li><Link href="/tools/csv-analyzer" className="hover:text-blue-600">Free AI CSV Analyzer</Link></li>
                 <li><Link href="/tools/excel-data-analysis" className="hover:text-blue-600">AI Excel Data Analysis</Link></li>
-                <li><Link href="/tools/spreadsheet-charts" className="hover:text-blue-600">AI Chart Generator</Link></li>
+                <li><Link href="/tools/spreadsheet-charts" className="hover:text-blue-600">Chart Maker</Link></li>
+                <li><Link href="/tools/csv-to-excel" className="hover:text-blue-600">CSV to Excel Converter</Link></li>
               </ul>
             </div>
             <div className="rounded-xl border border-zinc-200 p-6">
@@ -229,8 +230,8 @@ export default function Home() {
             <div className="rounded-xl border border-zinc-200 p-6 flex flex-col">
               <h3 className="font-semibold text-lg mb-3">Start now</h3>
               <p className="text-sm text-zinc-500 mb-4">Upload a CSV or Excel file and ask your first question — free.</p>
-              <Link href="/dashboard">
-                <Button className="gap-2">Open Dashboard <ArrowRight className="h-4 w-4" /></Button>
+              <Link href="/tools/csv-analyzer">
+                <Button className="gap-2">Open the CSV analyzer <ArrowRight className="h-4 w-4" /></Button>
               </Link>
             </div>
           </div>
@@ -242,10 +243,11 @@ export default function Home() {
       <section className="bg-zinc-50 border-t border-zinc-100 py-16">
         <div className="mx-auto max-w-4xl px-4 sm:px-6">
           <h2 className="text-2xl sm:text-3xl font-bold">
-            AI for CSV files: what it actually does
+            How the analyzer turns a CSV row into an answer
           </h2>
           <p className="mt-4 text-lg text-zinc-700">
-            An AI CSV tool does three things: it parses your file, it computes over the columns, and
+            The <Link href="/tools/csv-analyzer" className="text-blue-600 underline">CSV analyzer</Link> does
+            three things: it parses your file, it computes over the columns, and
             it puts the answer in a sentence. Parsing and computing happen in your browser. Only the
             question and the data the answer needs are sent to a model — and you can skip that step
             entirely if you only want counts, null rates or duplicates.

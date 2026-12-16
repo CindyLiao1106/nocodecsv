@@ -125,6 +125,10 @@ export default function JsonCsvConverterPage() {
             <h1 className="text-3xl sm:text-4xl font-bold tracking-tight text-zinc-900 leading-tight">
               JSON ⇄ CSV Converter
             </h1>
+        <nav aria-label="Tools" className="not-prose mb-6 text-sm">
+          <Link href="/tools" className="text-blue-600 hover:underline">← All CSV and spreadsheet tools</Link>
+        </nav>
+        
             <p className="mt-3 text-lg text-zinc-500 max-w-2xl mx-auto">
               Convert JSON to CSV or CSV to JSON in your browser. Nested objects flatten to dot-notation columns
               automatically. Nothing is uploaded.

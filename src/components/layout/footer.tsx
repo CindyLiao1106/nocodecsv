@@ -8,7 +8,7 @@ export function Footer() {
           <div>
             <p className="font-semibold text-sm mb-3">Product</p>
             <div className="space-y-2 text-sm text-zinc-500">
-              <Link href="/dashboard" className="block hover:text-zinc-700">Dashboard</Link>
+              <Link href="/tools" className="block hover:text-zinc-700">Tools</Link>
               <Link href="/pricing" className="block hover:text-zinc-700">Pricing</Link>
               <Link href="/#features" className="block hover:text-zinc-700">Features</Link>
             </div>
@@ -16,9 +16,11 @@ export function Footer() {
           <div>
             <p className="font-semibold text-sm mb-3">Tools</p>
             <div className="space-y-2 text-sm text-zinc-500">
+              <Link href="/tools" className="block hover:text-zinc-700 font-medium">All Tools</Link>
               <Link href="/tools/csv-analyzer" className="block hover:text-zinc-700">CSV Analyzer</Link>
               <Link href="/tools/excel-data-analysis" className="block hover:text-zinc-700">Excel Analysis</Link>
-              <Link href="/tools/spreadsheet-charts" className="block hover:text-zinc-700">Chart Generator</Link>
+              <Link href="/tools/spreadsheet-charts" className="block hover:text-zinc-700">Chart Maker</Link>
+              <Link href="/templates" className="block hover:text-zinc-700">Excel Templates</Link>
               <Link href="/ai-analytics-statistics" className="block hover:text-zinc-700">AI Statistics</Link>
               <Link href="/agent-ready" className="block hover:text-zinc-700">Agent-Ready Sites</Link>
             </div>
