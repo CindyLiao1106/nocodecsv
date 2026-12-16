@@ -1,0 +1,8 @@
+invoice_no,description,line_amount,qty
+INV-1001,Ceiling panel 600x600,120.0,1
+INV-1001,Clip-in carrier,200.0,1
+INV-1002,Edge trim 3m,45.5,1
+INV-1002,Freight,100.0,1
+INV-1003,Panel 600x1200,360.0,1
+INV-1003,Suspension kit,90.0,1
+INV-1003,Pallet,24.5,1

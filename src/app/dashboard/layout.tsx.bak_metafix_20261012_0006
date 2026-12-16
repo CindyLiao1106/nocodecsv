@@ -1,0 +1,24 @@
+import type { Metadata } from "next";
+
+export const metadata: Metadata = {
+  title: "AI Excel & CSV Analysis Online — Free, No Signup | NoCodeCSV",
+  description: "Analyze Excel and CSV data in your browser: upload a file, ask in plain English, get charts and insights instantly. Free to use — no tokens or credits required.",
+  alternates: { canonical: "https://nocodecsv.com/dashboard" },
+  openGraph: {
+    title: "AI Excel & CSV Analysis Online — Free, No Signup",
+    description: "Upload a file, ask in plain English, get charts and insights instantly. Free to use, no tokens required.",
+    type: "website",
+    url: "https://nocodecsv.com/dashboard",
+    siteName: "NoCodeCSV",
+    locale: "en_US",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "AI Excel & CSV Analysis Online — Free, No Signup",
+    description: "Upload an Excel or CSV file and ask in plain English. Charts and insights instantly, free.",
+  },
+};
+
+export default function DashboardLayout({ children }: { children: React.ReactNode }) {
+  return <>{children}</>;
+}

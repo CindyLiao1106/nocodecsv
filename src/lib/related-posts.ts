@@ -177,6 +177,12 @@ export const POST_CLUSTERS: Record<string, Cluster> = {
   'why-is-my-csv-file-so-large': 'ops',
   'open-csv-in-excel-with-columns': 'clean',
   'can-chatgpt-create-csv-files': 'ai',
+
+  // 2026-10-06 自动补登记（prepush_gate --fix），请复查集群归类是否正确
+  'ai-data-analysis-tools': 'convert',
+  'falsely-accused-of-using-ai': 'convert',
+  'pangram-ai-detector-review': 'convert',
+  'turnitin-ai-detection': 'convert',
 };
 
 /** 文章标题(slug → 显示标题),用于内链锚文本 */
