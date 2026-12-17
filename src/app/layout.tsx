@@ -134,6 +134,14 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
               dangerouslySetInnerHTML={{ __html: JSON.stringify(webSiteJsonLd) }}
             />
           </TooltipProvider>
+      {/* 2026-12-17 GA4(她让五站共用 G-S17JV593N7;按 hostname 维度可分站看) */}
+      <script async src="https://www.googletagmanager.com/gtag/js?id=G-S17JV593N7" />
+      <script
+        dangerouslySetInnerHTML={{
+          __html:
+            "window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-S17JV593N7');",
+        }}
+      />
         <script src="https://geocheckly.com/track.js" defer />
         </body>
       </html>
